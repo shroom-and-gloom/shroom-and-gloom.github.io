@@ -1,5 +1,4 @@
 import type { IntegrationConfig } from "./types";
-import { adsterra } from "./adsterra";
 import generatedIntegrationsRaw from "../content/generated/integrations.json";
 
 type GeneratedIntegrations = {
@@ -32,11 +31,7 @@ export const integrations: IntegrationConfig = {
   analytics: /^G-[A-Z0-9]+$/i.test(gaMeasurementId)
     ? { provider: "google-analytics", measurementId: gaMeasurementId.toUpperCase() }
     : { provider: "none" },
-  ads: {
-    provider: "adsterra",
-    scriptUrl: adsterra.nativeBanner.scriptUrl,
-    containerId: adsterra.nativeBanner.containerId,
-  },
+  ads: { provider: "none" },
   verification: {
     google: googleVerification,
     bing: bingVerification,

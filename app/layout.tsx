@@ -1,12 +1,12 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Analytics } from "@/components/integrations/analytics";
-import { SocialBar } from "@/components/integrations/social-bar";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { siteConfig } from "@/config/site";
 import { themes } from "@/config/themes";
 import { enabledCorePages, enabledLegalPages, visibleCorePages } from "@/content/registry";
 import { rootMetadata } from "@/lib/seo";
+import { ManualAdsterra } from "@/components/integrations/manual-adsterra";
 import "./globals.css";
 
 export const metadata = rootMetadata();
@@ -43,9 +43,9 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <a href="#main-content" className="skip-link">Skip to content</a>
         <SiteHeader links={navLinks} />
         <div id="main-content">{children}</div>
+        <ManualAdsterra />
         <SiteFooter coreLinks={footerLinks} legalLinks={legalLinks} />
         <Analytics />
-        <SocialBar />
       </body>
     </html>
   );
